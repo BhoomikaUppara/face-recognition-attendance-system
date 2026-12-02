@@ -36,14 +36,20 @@ A real-time attendance system built with Python and OpenCV. It recognizes regist
 - `models/`: ONNX models (not in Git)
 - `data/`: embeddings and attendance.csv (not in Git)
 - `docs/`: screenshots
+- `run_attendance.bat`: one-click launcher for live attendance (Windows)
 
 ## Setup
 ```
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+python -m venv $env:USERPROFILE\venvs\face-attendance
+& "$env:USERPROFILE\venvs\face-attendance\Scripts\Activate.ps1"
 python -m pip install -r requirements.txt
 python scripts\download_models.py
 ```
+
+After setup, double-click `run_attendance.bat` to start attendance.
+
+To use `run_attendance.bat`, the virtual environment must be at
+`%USERPROFILE%\venvs\face-attendance`. Edit the path inside the file if yours is different.
 
 ## Usage
 1. Register a person (the person must be in front of the camera):
