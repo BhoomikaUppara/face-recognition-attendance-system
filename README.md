@@ -51,6 +51,8 @@ After setup, double-click `run_attendance.bat` to start attendance.
 To use `run_attendance.bat`, the virtual environment must be at
 `%USERPROFILE%\venvs\face-attendance`. Edit the path inside the file if yours is different.
 
+Tested on Windows 11 with Python 3.14.
+
 ## Usage
 1. Register a person (the person must be in front of the camera):
    `python src\register_faces.py`
