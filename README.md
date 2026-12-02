@@ -1,52 +1,72 @@
 # Face Recognition Attendance System
 
-A simple attendance system that uses your webcam to recognize faces and mark attendance automatically in a CSV file.
+A real-time attendance system built with Python and OpenCV. It recognizes registered people through a webcam, marks attendance automatically in a CSV file and generates a daily present/absent report.
 
 ## Features
 - Register people using the webcam (5 face samples each)
 - Real-time face detection and recognition
 - Automatic attendance marking (once per person per day)
 - Daily report showing who is present and who is absent
-- Face data stays local (not uploaded to Git)
+- Face data stays local and is never uploaded to Git
 
 ## Tech Stack
 - Python 3.14
 - OpenCV (YuNet face detector + SFace face recognizer)
 - NumPy, Pandas
 
+## How It Works
+1. YuNet detects faces in each camera frame.
+2. SFace converts each face into a 128-number embedding (a numeric fingerprint).
+3. Cosine similarity compares it with the registered embeddings.
+4. If the score is above the threshold (0.363), the person is marked present in `data/attendance.csv`.
+
+## Screenshots
+![Live recognition](docs/recognition.png)
+![Attendance report](docs/report.png)
+
 ## Project Structure
 - `src/config.py`: settings (paths, thresholds)
-- `src/face_engine.py`: detect, embed, identify faces
+- `src/face_engine.py`: detect, embed and identify faces
 - `src/register_faces.py`: register a new person
 - `src/main.py`: live attendance
-- `scripts/download_models.py`: downloads ONNX models
+- `scripts/download_models.py`: downloads the ONNX models
 - `scripts/test_camera.py`: webcam test
 - `scripts/test_detect.py`: face detection test
 - `scripts/report.py`: present/absent report
 - `models/`: ONNX models (not in Git)
 - `data/`: embeddings and attendance.csv (not in Git)
+- `docs/`: screenshots
 
 ## Setup
-    python -m venv venv
-    venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
-    python scripts\download_models.py
+```
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python scripts\download_models.py
+```
 
 ## Usage
 1. Register a person (the person must be in front of the camera):
    `python src\register_faces.py`
 2. Start attendance (click on the window, press `q` to quit):
    `python src\main.py`
-3. View report:
+3. View the report:
    `python scripts\report.py` or `python scripts\report.py 2026-12-01`
-
-## How it works
-1. YuNet detects faces in each camera frame.
-2. SFace converts each face into a 128-number embedding (fingerprint).
-3. Cosine similarity compares it with registered embeddings.
-4. If the score is above the threshold (0.363), the person is marked present in `data/attendance.csv`.
 
 ## Notes
 - Each person is marked once per day.
 - Register each person with good lighting, slightly turning the head between samples.
 - Tune `MATCH_THRESHOLD` in `src/config.py` if you get false matches.
+
+## Troubleshooting
+- **"running scripts is disabled" when activating the venv:** run `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
+- **"DLL load failed ... Application Control policy has blocked this file":** create the virtual environment outside synced folders such as OneDrive (for example in `C:\Users\<name>\venvs\`).
+- **Camera does not open:** close other apps that use the webcam (Zoom, Teams).
+
+## Privacy
+Face embeddings and attendance records are stored locally in `data/` and are excluded from the repository. Register only people who have given consent.
+
+## Future Improvements
+- Liveness detection to block photo spoofing
+- Store attendance in a database instead of CSV
+- Web dashboard for attendance analytics
